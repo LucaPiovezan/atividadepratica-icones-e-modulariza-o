@@ -47,11 +47,6 @@ class CardIcone extends StatelessWidget {
                   SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: onBotaoPressed,
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
                     child: Text(textoBotao),
                   ),
                 ],

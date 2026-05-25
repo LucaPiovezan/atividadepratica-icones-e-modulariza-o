@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:pubsec/pages/tela_adicionar.dart';
+import 'package:pubsec/pages/tela_bolt.dart';
+import 'package:pubsec/pages/tela_exluir.dart';
 import '../widgets/card_icones.dart';
 
 class TelaHome extends StatefulWidget {
@@ -13,7 +16,7 @@ class _TelaHomeState extends State<TelaHome> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Jacó e o Anjo'),
+        title: Text('Meu App de icones'),
       ),
       body: ListView(
         padding: EdgeInsets.only(top: 16, bottom: 24),
@@ -32,75 +35,60 @@ class _TelaHomeState extends State<TelaHome> {
               ),
             ),
           CardIcone(
-            icone: Icons.person,
-            titulo: 'Jacó',
-            descricao: 'Patriarca bíblico, filho de Isaque e Rebeca.',
-            textoBotao: 'Ver mais',
+            icone: Icons.home,
+            titulo: 'Home',
+            descricao: 'Volte para a pgina inicial do aplicativo ',
+            textoBotao: 'Ir para Home',
             cor: Colors.indigo,
             onBotaoPressed: () {
               setState(() {
-                mensagem = 'Você clicou em Jacó';
+                mensagem = 'clicou em Home';
               });
             },
           ),
           CardIcone(
-            icone: Icons.nightlight_round,
-            titulo: 'A Luta',
-            descricao: 'Durante a noite, Jacó lutou com um ser misterioso até o amanhecer.',
-            textoBotao: 'Ver mais',
-            cor: Colors.deepPurple,
+            icone: Icons.add_circle,
+            titulo: 'Adicionar',
+            descricao: 'adicione conteúdo ao aplicativo.',
+            textoBotao: 'Adicionar',
+            cor: Colors.green,
             onBotaoPressed: () {
-              setState(() {
-                mensagem = 'Você clicou em A Luta';
-              });
+             Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => TelaAdicionar(),
+  ),
+);
+            },
+          ),
+          CardIcone(
+            icone: Icons.delete,
+            titulo: 'Excluir',
+            descricao: 'Remova itens',
+            textoBotao: 'Excluir',
+            cor: Colors.red,
+            onBotaoPressed: () {
+              Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => TelaExluir(),
+  ),
+);
             },
           ),
           CardIcone(
             icone: Icons.bolt,
-            titulo: 'O Anjo',
-            descricao: 'O ser com quem Jacó lutou é considerado um anjo ou uma manifestação de Deus.',
-            textoBotao: 'Ver mais',
+            titulo: 'Bolt',
+            descricao: 'Acesse açoes rapidas',
+            textoBotao: 'Açao Rapida',
             cor: Colors.amber,
             onBotaoPressed: () {
-              setState(() {
-                mensagem = 'Você clicou em O Anjo';
-              });
-            },
-          ),
-          CardIcone(
-            icone: Icons.star,
-            titulo: 'Israel',
-            descricao: 'Após a luta, Jacó recebeu o nome de Israel, que significa "o que lutou com Deus".',
-            textoBotao: 'Ver mais',
-            cor: Colors.orange,
-            onBotaoPressed: () {
-              setState(() {
-                mensagem = 'Você clicou em Israel';
-              });
-            },
-          ),
-          CardIcone(
-            icone: Icons.place,
-            titulo: 'Penuel',
-            descricao: 'O lugar da luta foi chamado de Penuel, pois Jacó disse ter visto a face de Deus.',
-            textoBotao: 'Ver mais',
-            cor: Colors.teal,
-            onBotaoPressed: () {
-              setState(() {
-                mensagem = 'Você clicou em Penuel';
-              });
-            },
-          ),
-          CardIcone(
-            icone: Icons.favorite,
-            titulo: 'A Bênção',
-            descricao: 'Jacó pediu uma bênção ao ser e não o deixou ir antes de recebê-la.',
-            textoBotao: 'Ver mais',
-            cor: Colors.red,
-            onBotaoPressed: () {
-              setState(() {
-                mensagem = 'Você clicou em A Bênção';
-              });
+              Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => TelaBolt(),
+  ),
+);
             },
           ),
         ],
